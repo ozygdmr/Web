@@ -24,10 +24,16 @@ body {
   padding: 2rem 1rem;
 }
 
-.kapsayici-kart {
-  background-color: var(--renk-zemin);
+#root {
   width: 100%;
   max-width: 900px;
+  margin: 0 auto;
+}
+
+.kapsayici-kart {
+  background-color: #ffffff;
+  color: #222222;
+  width: 100%;
   border-radius: 14px;
   overflow: hidden;
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
@@ -129,6 +135,12 @@ main h2 {
   gap: 1.2rem;
 }
 
+@media (max-width: 768px) {
+  .etkinlikler-izgara {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* KART TASARIMI */
 .etkinlik-karti {
   background-color: #ffffff;
@@ -172,6 +184,7 @@ main h2 {
   font-weight: bold;
   font-size: 0.95rem;
   display: inline-block;
+  margin-top: 0.5rem;
 }
 
 .detay-link:hover,
@@ -260,12 +273,14 @@ main h2 {
 
 /* FORM SAYFALARI & HATA YÖNETİMİ */
 .etkinlik-formu {
+  width: 100%;
   display: flex;
   flex-direction: column;
   gap: 1.2rem;
 }
 
 .form-grup {
+  width: 100%;
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
@@ -279,17 +294,19 @@ main h2 {
 .form-grup input,
 .form-grup select,
 .form-grup textarea {
-  width: 100%;
+  width: 100% !important;
+  box-sizing: border-box;
   padding: 0.75rem 0.9rem;
-  border: 1px solid #b2c2b2;
+  border: 1px solid #b2c2b2 !important;
   border-radius: var(--kose);
-  background-color: #ffffff;
+  background-color: #ffffff !important;
+  color: #111111 !important;
   font-family: inherit;
   font-size: 1rem;
   outline: none;
+  opacity: 1 !important;
 }
 
-/* Hata Vurgusu: aria-invalid="true" */
 input[aria-invalid="true"],
 select[aria-invalid="true"],
 textarea[aria-invalid="true"] {
@@ -310,65 +327,91 @@ textarea[aria-invalid="true"] {
   border: none;
   padding: 0.75rem 1.8rem;
   font-size: 1rem;
-}
-/* Input ve Form Alanlarını Belirginleştirme */
-.etkinlik-formu input,
-.etkinlik-formu select,
-.etkinlik-formu textarea,
-.filtre-kutusu input,
-.filtre-kutusu select {
-  background-color: #ffffff !important;
-  color: #111111 !important;
-  border: 1px solid #b2c2b2 !important;
-  opacity: 1 !important;
-}
-
-/* Placeholder (İpucu) Renkleri */
-.etkinlik-formu input::placeholder,
-.etkinlik-formu textarea::placeholder,
-.filtre-kutusu input::placeholder {
-  color: #777777 !important;
-  opacity: 1 !important;
-}
-
-/* Sayfa arka plan rengi ve yazı rengi netleştirme */
-.kapsayici-kart {
-  background-color: #ffffff;
-  color: #222222;
-}
-/* Kapsayıcı ve Form Genişliğini Düzeltme */
-#root {
-  width: 100%;
-  max-width: 900px;
-  margin: 0 auto;
-}
-
-.kapsayici-kart {
-  width: 100%;
-}
-
-.etkinlik-formu {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 1.2rem;
-}
-
-.form-grup {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-}
-
-.form-grup input,
-.form-grup select,
-.form-grup textarea {
-  width: 100% !important;
-  box-sizing: border-box;
-}
-
-.btn-kaydet {
-  align-self: flex-start;
+  border-radius: var(--kose);
   cursor: pointer;
+}
+
+footer {
+  padding: 1.5rem 2rem;
+  border-top: 1px solid #e0e5e0;
+  text-align: center;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+/* ADMIN TABLO STİLLERİ */
+.tablo {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+
+.tablo th {
+  background-color: var(--renk-ana);
+  color: #ffffff;
+  text-align: left;
+  padding: 0.8rem 1rem;
+}
+
+.tablo td {
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid #e0e5e0;
+}
+
+.islemler {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.buton-sil {
+  background-color: #d93838;
+  color: #ffffff;
+  border: none;
+  padding: 0.4rem 0.8rem;
+  border-radius: var(--kose);
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.buton-sil:hover {
+  background-color: #b82525;
+}
+
+/* RESPONSIVE TABLO -> MOBİL KART DÖNÜŞÜMÜ */
+@media (max-width: 699px) {
+  .tablo thead {
+    display: none;
+  }
+  .tablo, .tablo tbody, .tablo tr, .tablo td {
+    display: block;
+    width: 100%;
+  }
+  .tablo tr {
+    margin-bottom: 1rem;
+    border: 1px solid #e0e5e0;
+    border-radius: var(--kose);
+    padding: 0.5rem;
+    background-color: #ffffff;
+  }
+  .tablo td {
+    text-align: right;
+    padding-left: 50%;
+    position: relative;
+    border-bottom: 1px solid #f0f0f0;
+  }
+  .tablo td:last-child {
+    border-bottom: none;
+  }
+  .tablo td[data-baslik]::before {
+    content: attr(data-baslik) ": ";
+    position: absolute;
+    left: 1rem;
+    width: 45%;
+    text-align: left;
+    font-weight: bold;
+  }
+  .tablo td.islemler {
+    justify-content: flex-end;
+  }
 }
